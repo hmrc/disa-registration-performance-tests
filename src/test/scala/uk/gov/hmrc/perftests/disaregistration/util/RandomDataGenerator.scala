@@ -18,10 +18,7 @@ package uk.gov.hmrc.perftests.disaregistration.util
 
 object RandomDataGenerator {
 
-  def generateRandomZReference(min: Int, max: Int): String = {
-    require(min <= max, "min must be <= max")
-    val num = scala.util.Random.nextInt(max - min + 1) + min
-    f"Z$num%04d"
-  }
+  def generateRandomZReference(): String =
+    f"Z${scala.util.Random.nextInt(1_000_000)}%06d"
 
 }
